@@ -1,0 +1,68 @@
+@model StudentIndexVM
+
+@{
+    ViewData["Title"] = "Student";
+}
+
+<h1>List of Student</h1>
+
+<p>
+    <a asp-action="Create">Create new student</a>
+</p>
+
+<form asp-controller="Student" asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-10">
+        <input type="text" placeholder="Search by firstname or lastname" class="form-control" name="searchName"
+            value="@ViewBag.SearchName" />
+    </div>
+
+    <div class="col-md-2">
+
+        <input type="submit" value="Search" class="btn btn-primary">
+    </div>
+    </p>
+
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                First Name
+            </th>
+            <th>
+                Last Name
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Age
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Students)
+        {
+            <tr>
+                <td>
+                    @item.FristName
+                </td>
+                <td>
+                    @item.LastName
+                </td>
+                <td>
+                    @item.Email
+                </td>
+                <td>
+                    @item.Age
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="3">Total students</th>
+            <th>@Model.TotalCount</th>
+        </tr>
+    </tfoot>
+</table>
